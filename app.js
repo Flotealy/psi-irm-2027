@@ -8,6 +8,7 @@ const T = D.parcours.tables;
 const FILIERES = T.PSI_x_S8.colonnes; // 12 pré-VAP, ordre alphabétique
 const STORE = "voeux-psi-irm-s8-2027";
 const PHONE = matchMedia("(max-width: 760px)");
+let INFO_OPEN = !PHONE.matches; // règle G1/G2 repliée par défaut sur téléphone
 const PLAT = "https://choix.telecom-sudparis.eu/students/campaigns/";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -103,11 +104,11 @@ function analyze() {
 /* ---------------- Rendu : bandeau, cibles, colonnes ---------------- */
 function renderAlerts(an) {
   const lines = an.alerts.map(a => `<div class="rule ${a.lvl}">${a.lvl ? `<span class="state-ic ${a.lvl}">${a.lvl === "bad" ? "✕" : "!"}</span>` : ""}<span>${a.html}</span></div>`).join("");
-  $("#alerts").innerHTML = lines + `<div class="info"><b>NET en anglais exclut SIC et CSC 4104 ; NET en français exclut PHY</b> (texte de la plateforme). Chaque option porte donc un groupe d'emploi du temps : <span class="grp">G1</span> ${GRP_TXT.G1} · <span class="grp">G2</span> ${GRP_TXT.G2} ; un G1 ne va pas avec un G2 de l'autre campagne.</div>`;
+  $("#alerts").innerHTML = lines + `<details class="info"${INFO_OPEN ? " open" : ""}><summary><b>NET en anglais exclut SIC et CSC 4104 ; NET en français exclut PHY</b></summary> (texte de la plateforme). Chaque option porte donc un groupe d'emploi du temps : <span class="grp">G1</span> ${GRP_TXT.G1} · <span class="grp">G2</span> ${GRP_TXT.G2} ; un G1 ne va pas avec un G2 de l'autre campagne.</details>`;
 }
 function renderTargets() {
   $("#targets").innerHTML = `<span class="lab">Cible pré-VAP</span>` +
-    FILIERES.map(f => `<button class="chip" data-t="${f}" aria-pressed="${S.targets.includes(f)}">${f}</button>`).join("") +
+    `<span class="tchips">${FILIERES.map(f => `<button class="chip" data-t="${f}" aria-pressed="${S.targets.includes(f)}">${f}</button>`).join("")}</span>` +
     `<span class="note">${S.targets.length ? "part des élèves 2025-26 de la filière qui avaient ce domaine : une corrélation, pas une règle" : "choisis une filière pour voir qui avait quel domaine en 2025-26"}</span>`;
 }
 function renderLegend() {
@@ -387,6 +388,7 @@ $("#mcamps").addEventListener("click", e => {
   const b = e.target.closest("[data-mcamp]"); if (!b) return;
   S.mcamp = b.dataset.mcamp; render(); scrollTo({ top: 0 });
 });
+$("#alerts").addEventListener("toggle", e => { if (e.target.matches("details.info")) INFO_OPEN = e.target.open; }, true);
 $("#targets").addEventListener("click", e => {
   const b = e.target.closest("[data-t]"); if (!b) return;
   const f = b.dataset.t;

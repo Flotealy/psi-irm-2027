@@ -100,10 +100,28 @@
   <div id="src" class="src"></div>
 </main>
 
+<dialog id="disclaimer" class="disclaimer" aria-labelledby="disc-title" aria-describedby="disc-body">
+  <div class="disc-in">
+    <h2 id="disc-title"><span class="disc-ic" aria-hidden="true">!</span>Site non officiel</h2>
+    <div id="disc-body">
+      <p>Ce site a été fait par un·e élève pour aider à choisir ses domaines PSI / IRM. <b>Il n'est ni produit ni validé par Télécom SudParis</b> ou la scolarité.</p>
+      <ul>
+        <li>Les options, places, prérequis, emplois du temps et chiffres 2025-26 ont été relevés à une date donnée : ils peuvent être <b>incomplets, faux ou périmés</b>.</li>
+        <li>Les avis d'étudiants sont des ressentis reformulés, pas des faits.</li>
+        <li><b>Vérifie chaque information à la source</b> avant de faire tes vœux : la <a href="https://choix.telecom-sudparis.eu" target="_blank" rel="noopener">plateforme de choix</a>, le <a href="https://enseignements.telecom-sudparis.eu/" target="_blank" rel="noopener">catalogue des cours</a>, Moodle et la scolarité.</li>
+        <li>Seuls les vœux saisis sur la plateforme de choix comptent. Ce site n'envoie rien : ton classement reste dans ton navigateur.</li>
+      </ul>
+    </div>
+    <label class="disc-check"><input type="checkbox" id="disc-ok"> J'ai compris que ce site n'est pas officiel et que je dois vérifier les informations à la source.</label>
+    <button id="disc-go" class="disc-go" disabled>Accéder au site</button>
+  </div>
+</dialog>
+
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="pages.js"></script>
+<script src="disclaimer.js"></script>
 </body>
 </html>

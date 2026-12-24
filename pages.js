@@ -185,7 +185,7 @@ function prereqPrevapHTML() {
   };
   const rows = FILIERES.flatMap(f => (PV.filieres[f] || []).map((c, i, a) => {
     const m = PV.modules[c];
-    return `<tr><td>${i === 0 ? `<b>${f}</b>` : ""}</td><td class="l"><a href="${esc(m?.url || "#")}" target="_blank" rel="noopener" class="mono">${esc(c)}</a> ${esc(m?.titre || "fiche absente du catalogue")}</td><td class="l">${m?.titre ? shortReq(m.prerequis) : `<span class="faint">pas de fiche</span>`}</td><td class="l">${lien(c)}</td></tr>`;
+    return `<tr class="${i === 0 ? "first" : "next"}"><td class="fil"><b>${f}</b></td><td class="l mod"><a href="${esc(m?.url || "#")}" target="_blank" rel="noopener" class="mono">${esc(c)}</a> ${esc(m?.titre || "fiche absente du catalogue")}</td><td class="l" data-lab="Prérequis">${m?.titre ? shortReq(m.prerequis) : `<span class="faint">pas de fiche</span>`}</td><td class="l" data-lab="Lien PSI / IRM">${lien(c)}</td></tr>`;
   })).join("");
   return `<div class="tbl-wrap" style="margin-top:18px"><h3>Prérequis des modules de pré-VAP et lien avec PSI / IRM</h3>
     <div class="rule pre" style="margin:0 0 8px"><span class="pl">Ce que disent les fiches</span><ul>
