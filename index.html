@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a47">
+<title>PSI / IRM — aide au choix S8 2026-27</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("voeux-theme") || "light";</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>PSI / IRM<span class="wide"> · S8 2026-27</span></h1>
+  <span id="deadline" class="deadline"></span>
+  <nav class="tabs" role="tablist" aria-label="Pages">
+    <button role="tab" data-view="classement" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>Classement</span></button>
+    <button role="tab" data-view="calendrier" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendrier</span></button>
+    <button role="tab" data-view="comparer" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7" height="16" rx="1.5"/><rect x="13.5" y="4" width="7" height="16" rx="1.5"/></svg><span>Comparer</span></button>
+    <button role="tab" data-view="avis" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Avis</span></button>
+    <button role="tab" data-view="profs" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14.8c1.7.7 2.7 2.4 3 5.2"/></svg><span>Profs</span></button>
+    <button role="tab" data-view="parcours" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20v-7M11 20V5M16 20v-10M20.5 20v-4"/></svg><span>Parcours<span class="wide"> 25-26</span></span></button>
+    <button role="tab" data-view="sources" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6h.01"/></svg><span>Sources</span></button>
+  </nav>
+  <button id="menu" class="ghost menu-btn" aria-label="Options" aria-expanded="false">⋯</button>
+  <div class="actions">
+    <button id="copy" class="ghost" title="Copier les 2 classements (texte à recopier sur la plateforme)">Copier mes vœux</button>
+    <button id="reset" class="ghost" title="Revenir à l'ordre par défaut (par domaine)">Réinitialiser</button>
+    <button id="theme" class="ghost" title="Changer de thème" aria-label="Changer de thème"></button>
+  </div>
+</header>
+
+<main id="view-classement" class="view layout">
+  <section class="board">
+    <div id="mcamps" class="seg mcamps" role="group" aria-label="Campagne"></div>
+    <div id="alerts" class="alerts" aria-live="polite"></div>
+    <div id="targets" class="targets"></div>
+    <div id="legend" class="legend"></div>
+    <div id="columns" class="columns"></div>
+  </section>
+  <div id="sheet-bg" class="sheet-bg"></div>
+  <aside id="detail" class="detail" aria-live="polite"></aside>
+</main>
+
+<main id="view-calendrier" class="view" hidden>
+  <div class="cal-head">
+    <div id="cal-picks" class="cal-picks"></div>
+    <div id="cal-legend" class="cal-legend small"></div>
+  </div>
+  <div id="cal-summary" class="cal-summary"></div>
+  <div id="cal-grid" class="cal-grid"></div>
+  <div id="cal-pop" class="pop" role="dialog" aria-label="Détail de la journée" hidden></div>
+</main>
+
+<main id="view-comparer" class="view cmp-view" hidden>
+  <div class="cmp-bar">
+    <div class="seg" id="cmp-camps" role="group" aria-label="Campagne"></div>
+    <div id="cmp-chips" class="chips"></div>
+    <span class="faint small">2 à 4 modules</span>
+  </div>
+  <div id="cmp-grid" class="cmp-grid"></div>
+</main>
+
+<main id="view-profs" class="view split" hidden>
+  <section class="mx-wrap">
+    <div class="mx-head">
+      <h2>Qui enseigne en PSI/IRM et en pré-VAP (S8) ?</h2>
+      <span class="mx-key"><span><b class="mk r">●</b> un prof du module est <b>responsable</b> dans la pré-VAP</span><span><b class="mk">○</b> il fait partie de l'<b>équipe</b></span><span class="faint">clic sur une case, un module ou une filière</span></span>
+    </div>
+    <div id="profs-mx" class="mx"></div>
+  </section>
+  <aside id="profs-side" class="detail"></aside>
+</main>
+
+<main id="view-parcours" class="view split" hidden>
+  <section class="mx-wrap scroll">
+    <div class="mx-head">
+      <h2 id="pc-title"></h2>
+      <div class="seg" id="pc-set" role="group" aria-label="Domaines">
+        <button data-set="PSI" aria-pressed="true">PSI</button>
+        <button data-set="IRM" aria-pressed="false">IRM</button>
+        <button data-set="combo" aria-pressed="false">PSI + IRM</button>
+      </div>
+      <div class="seg" id="pc-mode" role="group" aria-label="Lecture">
+        <button data-mode="pris" aria-pressed="true">Ce qu'ils avaient pris</button>
+        <button data-mode="vers" aria-pressed="false">Où sont allés ceux qui l'ont pris</button>
+      </div>
+    </div>
+    <span id="pc-hint" class="small muted"></span>
+    <div class="pc-wrapx"><div id="pc-mx" class="mx pc"></div></div>
+    <div id="pc-3a"></div>
+  </section>
+  <aside id="pc-side" class="detail"></aside>
+</main>
+
+<main id="view-avis" class="view page" hidden>
+  <div id="avis-page" class="src avp-page"></div>
+</main>
+
+<main id="view-sources" class="view page" hidden>
+  <div id="src" class="src"></div>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
